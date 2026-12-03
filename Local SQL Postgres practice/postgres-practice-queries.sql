@@ -1,4 +1,4 @@
-4-- PostgreSQL practice queries for the retail_store_practice schema.
+-- PostgreSQL practice queries for the retail_store_practice schema.
 -- Compatible with PostgreSQL 12+ unless a section says otherwise.
 -- Run the setup script you supplied first. Select individual examples to run.
 -- DDL/DML examples below are comments so this file is safe to run as-is.

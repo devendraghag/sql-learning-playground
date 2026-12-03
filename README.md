@@ -1,34 +1,40 @@
 # SQL Learning Playground
 
-A self-contained SQL learning page for beginners. Explore a sample shop database, edit PostgreSQL-style queries, and see results immediately in your browser.
+What happens to a repeated row when two query results overlap? Explore that question in a browser, then practice SQL on a six-table retail database in PostgreSQL.
 
-## Open it
+**[Download the interactive guide](https://github.com/devendraghag/sql-learning-playground/raw/refs/heads/main/sql_set_operators_interactive.html)** · **[Browse PostgreSQL exercises](Local%20SQL%20Postgres%20practice/postgres-practice-queries.sql)** · **[Explore the topic index](Local%20SQL%20Postgres%20practice/practice_queries.sql)**
 
-Download or clone this repository, then open sql-playground.html directly in a modern browser. No server, database, build step, package install, or network connection is needed.
+## One pair of tables, four results
 
-## What’s inside
+The guide starts with **A** = `1, 1, 2, 3` and **B** = `2, 3, 3, 4`. Before opening it, try predicting how many rows each operator returns.
 
-- Query editor, lesson picker, Run and Reset controls
-- Related customers, orders, and products sample tables with a table browser
-- Beginner examples for filtering, joins, grouping, aggregates, sorting, limits, NULLs, and CASE
-- Temporary in-page INSERT, UPDATE, and DELETE examples
-- A categorized guide distinguishing runnable simulator features from illustrative PostgreSQL syntax
-- Responsive layout, Ctrl/⌘ + Enter shortcut, and clear unsupported-statement feedback
+| Operation | Result rows, shown in ascending order | What to look for |
+| --- | --- | --- |
+| `UNION` | `1, 2, 3, 4` | Each value appears once. |
+| `UNION ALL` | `1, 1, 2, 2, 3, 3, 3, 4` | All eight input rows survive. |
+| `INTERSECT` | `2, 3` | Both inputs contain these values. |
+| `EXCEPT` (A minus B) | `1` | Only A contains 1. Its two copies produce one row. |
 
-## Simulator scope
+Open the downloaded HTML file in your browser. Add a second `4` to B and switch among the four operators. Which result changes? The guide also includes JOIN diagrams, SQL examples, and interview revision questions.
 
-This is a teaching interpreter, not PostgreSQL or a SQL validator. It runs a deliberately small PostgreSQL-style subset: SELECT with basic projections, DISTINCT, INNER/LEFT JOIN, WHERE comparisons and AND/OR, IS NULL, IN, BETWEEN, LIKE, GROUP BY, HAVING with aggregates, ORDER BY, LIMIT/OFFSET, basic COUNT/SUM/AVG/MIN/MAX, CASE, and COALESCE. It also runs simple single-row INSERT, one-column UPDATE with WHERE, and DELETE with WHERE. Changes live only in the open page; Reset restores the original rows.
+## Practice in PostgreSQL
 
-Set operations, RIGHT/FULL/CROSS/SELF joins, subqueries, CTEs, window functions, MERGE, TRUNCATE, schema changes, constraints, permissions, and transaction controls are explained as examples and do not execute here. Unsupported input shows a message. The interpreter supports simple educational syntax and does not reproduce PostgreSQL’s planner, types, constraints, concurrency, or complete NULL semantics. Try illustrative syntax in PostgreSQL to learn its full behavior.
+Use PostgreSQL 12 or later and connect to a **disposable practice database** in pgAdmin or `psql`. The setup script drops and recreates practice tables when you run it again.
 
-## PostgreSQL and dialect notes
+| Step | File | How to use it |
+| --- | --- | --- |
+| 1 · Set up the shop | [Retail database setup](Local%20SQL%20Postgres%20practice/practice.sql) | Create and populate customers, categories, employees, products, orders, and order items. |
+| 2 · Run a query | [Worked SQL examples](Local%20SQL%20Postgres%20practice/postgres-practice-queries.sql) | Run the opening `SET search_path` in your session, then select individual examples to try. |
+| 3 · Pick a topic | [SQL topic index](Local%20SQL%20Postgres%20practice/practice_queries.sql) | Browse the numbered outline to find a concept to revisit. This file contains study notes. |
 
-PostgreSQL uses LIMIT (and also supports FETCH FIRST); SQL Server commonly uses TOP. PostgreSQL uses EXCEPT for set difference, while Oracle commonly uses MINUS. Other SQL syntax and behavior may vary by database.
+After setup, use this first query to find the cities with the most customers. The second sort column gives cities with equal counts a consistent order.
 
-## Project files
-
-- sql-playground.html — complete standalone page (HTML, CSS, JavaScript, sample data, and lessons)
-- README.md — this guide
+```sql
+SELECT city, COUNT(*) AS customer_count
+FROM retail_store_practice.customers
+GROUP BY city
+ORDER BY customer_count DESC, city;
+```
 
 ## License
 

@@ -1,4 +1,4 @@
-3-- PostgreSQL 12+ compatible master practice script.
+-- PostgreSQL 12+ compatible master practice script.
 -- Run in pgAdmin Query Tool or psql while connected to any database.
 -- Uses a dedicated schema so the complete script runs in one execution.
 -- WARNING: Re-running resets the six practice tables in this schema.
